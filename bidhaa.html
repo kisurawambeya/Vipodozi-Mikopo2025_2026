@@ -1,0 +1,132 @@
+<!DOCTYPE html>  <html lang="sw">  
+<head>  
+<meta charset="UTF-8">  
+<meta name="viewport" content="width=device-width, initial-scale=1.0">  
+<title>Bidhaa Zetu - Kisura Wa Mbeya</title>  
+<style>  
+/* ====== Layout & Base ====== */  
+body, html { margin:0; padding:0; font-family: Arial, sans-serif; min-height:100vh; color:#fff; }  
+body { background: url('background.jpg') center/cover no-repeat fixed; position: relative; }  
+body::before { content:""; position:absolute; top:0; left:0; width:100%; height:100%; background: rgba(0,0,0,0.55); z-index:1; }  
+.page { position: relative; z-index:2; max-width: 1000px; margin: auto; padding: 25px; }  /* ====== Header & Main Image ====== */
+header { text-align: center; font-size:2em; font-weight:bold; text-shadow: 2px 2px 8px rgba(0,0,0,1); margin-bottom:20px; }
+.main-image { text-align:center; margin-bottom:25px; }
+.main-image img { max-width:100%; border-radius:15px; box-shadow:0 4px 12px rgba(0,0,0,0.4); }
+
+/* ====== Products ====== */
+.products { padding: 20px; background: rgba(255,255,255,0.06); border-radius: 12px; }
+.products h2 { text-align:center; margin-bottom:10px; font-weight:bold; color: #ffecb3; }
+.products p.instruction { text-align:center; font-weight:bold; font-size:1.05rem; color:#ffd54f; margin-bottom:15px; }
+
+.product-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px,1fr)); gap:15px; }
+.product-card { background: rgba(255,255,255,0.06); padding:15px; border-radius:10px; text-align:center; box-shadow:0 4px 12px rgba(0,0,0,0.3); cursor:pointer; transition: transform 0.25s ease, box-shadow 0.25s ease, border 0.25s ease; border: 1px solid rgba(255,255,255,0.03); }
+.product-card:hover { transform: translateY(-6px); box-shadow:0 8px 20px rgba(0,0,0,0.45); }
+.product-card.selected { border: 3px solid #ffcc00; background: rgba(255,255,255,0.08); }
+
+.product-card h3 { margin-bottom:8px; color:#fff; }
+.product-card p { font-size:0.95rem; line-height:1.4; color:#eee; }
+.price { font-weight:bold; margin-top:10px; color:#ffcc00; }
+
+/* ====== Nav Buttons ====== */
+.nav-buttons { display: flex; justify-content: space-between; margin-top: 20px; gap: 12px; }
+.nav-buttons a { padding:12px 20px; background:#ffcc00; color:#000; font-weight:bold; border-radius:10px; text-decoration:none; transition: all 0.25s ease; pointer-events:none; opacity:0.6; text-align:center; display:inline-block; min-width:120px; }
+.nav-buttons a.active { pointer-events:auto; opacity:1; }
+.nav-buttons a:hover { background:#fff; color:#000; transform: scale(1.03); }
+
+/* ====== Testimonials (professional) ====== */
+.testimonials { margin-top: 30px; padding: 18px; background: rgba(0,0,0,0.18); border-radius: 12px; border: 1px solid rgba(255,255,255,0.04); }
+.testimonials h2 { text-align:center; color:#ffeb3b; margin-bottom:14px; font-size:1.4rem; }
+.testimonial-viewport { height: 260px; overflow: hidden; position: relative; }
+.testimonial-list { position: absolute; width:100%; animation: scrollUp 45s linear infinite; }
+.testimonial-item { background: rgba(255,255,255,0.03); padding:12px 14px; margin-bottom:12px; border-radius:8px; box-shadow: 0 2px 8px rgba(0,0,0,0.35); color:#fff; }
+.testimonial-item .who { display:block; margin-top:6px; color:#ffd54f; font-weight:bold; font-size:0.95rem; }
+@keyframes scrollUp {
+0% { top: 100%; }
+100% { top: -120%; }
+}
+
+/* ====== Footer ====== */
+footer { text-align:center; padding:14px; margin-top:20px; background:rgba(0,0,0,0.28); border-radius:10px; color:#ddd; font-size:0.95rem; }
+
+/* ====== Responsive ====== */
+@media(max-width:760px){
+.product-list { grid-template-columns: repeat(auto-fill,minmax(140px,1fr)); }
+.testimonial-viewport { height: 280px; }
+.nav-buttons { flex-direction:column; }
+}
+</style>
+
+</head>  
+<body>  
+<div class="page">  
+  <header>Kisura Wa Mbeya - Vipodozi Vyetu</header>    <div class="main-image">  
+    <img src="product1.jpg" alt="Vipodozi Vyetu">  
+  </div>    <section class="products">  
+    <h2>Chagua Bidhaa Unayotaka</h2>  
+    <p class="instruction">Tafadhali chagua bidhaa unayotaka kabla ya kubonyeza Endelea</p>  <div class="product-list">  
+  <!-- Product Cards (unchanged) -->  
+  <div class="product-card" data-name="Face Cream" data-price="30000"><h3>Face Cream</h3><p>Face cream ya kung’arisha na kulainisha ngozi ya uso.</p><div class="price">Tsh. 30,000</div></div>  
+  <div class="product-card" data-name="Body Cream" data-price="30000"><h3>Body Cream</h3><p>Body cream ya mwili yote, husaidia kuondoa makovu na kufanya ngozi kuwa laini.</p><div class="price">Tsh. 30,000</div></div>  
+  <div class="product-card" data-name="Body Scrub" data-price="15000"><h3>Body Scrub</h3><p>Scrub ya kuondoa ngozi zilizokufa na kufanya ngozi kuwa nyororo.</p><div class="price">Tsh. 15,000</div></div>  
+  <div class="product-card" data-name="Molato Soap V.I.P" data-price="35000"><h3>Molato Soap V.I.P</h3><p>Sabuni ya Molato V.I.P kwa ajili ya kung’arisha ngozi kwa kiwango cha juu.</p><div class="price">Tsh. 35,000</div></div>  
+  <div class="product-card" data-name="Sabuni za Uso Pekee" data-price="10000"><h3>Sabuni za Uso Pekee</h3><p>Sabuni maalum kwa ajili ya uso pekee bila kuathiri ngozi.</p><div class="price">Tsh. 10,000</div></div>  
+  <div class="product-card" data-name="Sabuni za Mwili Pekee" data-price="20000"><h3>Sabuni za Mwili Pekee</h3><p>Sabuni za mwili zilizo salama kwa matumizi ya kila siku.</p><div class="price">Tsh. 20,000</div></div>  
+  <div class="product-card" data-name="Vua Gamba ya Michirizi Pekee" data-price="150000"><h3>Vua Gamba ya Michirizi Pekee</h3><p>Bidhaa ya kuondoa michirizi na kufanya ngozi kuwa laini.</p><div class="price">Tsh. 150,000</div></div>  
+  <div class="product-card" data-name="Dawa za Michirizi Pekee" data-price="30000"><h3>Dawa za Michirizi Pekee</h3><p>Dawa maalum kwa ajili ya kupunguza au kuondoa michirizi.</p><div class="price">Tsh. 30,000</div></div>  
+</div>  
+
+  </section>    <!-- ===== Testimonials (25 comments) ===== -->    <section class="testimonials" aria-label="Maoni ya Wateja">  
+    <h2>Maoni ya Wateja Wetu</h2>  
+    <div class="testimonial-viewport">  
+      <div class="testimonial-list">  
+        <div class="testimonial-item">"Asante Kisura Wa Mbeya — Face Cream imenifanya kung'aa!" <span class="who">— Neema M.</span></div>  
+        <div class="testimonial-item">"Body Cream yenu ni nzuri; ngozi yangu imekuwa laini." <span class="who">— Zainabu T.</span></div>  
+        <div class="testimonial-item">"Molato Soap imeniondoa madoa ndani ya wiki moja." <span class="who">— Asha N.</span></div>  
+        <div class="testimonial-item">"Body Scrub imenifanya niwe na ngozi safi." <span class="who">— Joyce L.</span></div>  
+        <div class="testimonial-item">"Nimefurahi na packaging na ubora." <span class="who">— Halima C.</span></div>  
+        <div class="testimonial-item">"Sabuni ya uso haina kuwasha, ni nzuri kwa ngozi nyeti." <span class="who">— Sarah J.</span></div>  
+        <div class="testimonial-item">"Huduma ya mauzo ni ya kirafiki na haraka." <span class="who">— Mwanahamisi P.</span></div>  
+        <div class="testimonial-item">"Vua Gamba imenisaidia kuondoa michirizi." <span class="who">— Latifa K.</span></div>  
+        <div class="testimonial-item">"Sabuni za mwili zinafanya kazi vizuri." <span class="who">— Mariam T.</span></div>  
+        <div class="testimonial-item">"Nimepokea orders zangu kwa wakati." <span class="who">— Deborah S.</span></div>  
+        <div class="testimonial-item">"Face Cream yenu inaonekana original na yenye ubora." <span class="who">— Mureen K.</span></div>  
+        <div class="testimonial-item">"Nimeona matokeo ndani ya siku chache." <span class="who">— Rebecca A.</span></div>  
+        <div class="testimonial-item">"Molato soap imenibadilisha kabisa." <span class="who">— Farida M.</span></div>  
+        <div class="testimonial-item">"Scrub inafanya kazi ya kuondoa ngozi zilizokufa." <span class="who">— Happy J.</span></div>  
+        <div class="testimonial-item">"Dawa ya michirizi imenisaidia kwa mkao mfupi." <span class="who">— Linda S.</span></div>  
+        <div class="testimonial-item">"Huduma kwa wateja ni nzuri na inatupatia msaada." <span class="who">— Mercy T.</span></div>  
+        <div class="testimonial-item">"Bidhaa zina mvuto na harufu nzuri." <span class="who">— Queen Z.</span></div>  
+        <div class="testimonial-item">"Nimeridhika kabisa, nitanunua tena." <span class="who">— Shantee M.</span></div>  
+        <div class="testimonial-item">"Matokeo ni haraka na ya kuaminika." <span class="who">— Vanessa K.</span></div>  
+        <div class="testimonial-item">"Hakuna madhara kwa ngozi yangu." <span class="who">— Nadia H.</span></div>  
+        <div class="testimonial-item">"Kupakia ni safi na salama, bidhaa zinawaka." <span class="who">— Amina P.</span></div>  
+        <div class="testimonial-item">"Ngozi yangu imekuwa soft sana baada ya kutumia Body Cream." <span class="who">— Betha Y.</span></div>  
+        <div class="testimonial-item">"Sabuni ya uso imenipa mwangaza mpya." <span class="who">— Ester M.</span></div>  
+        <div class="testimonial-item">"Huduma ya usafirishaji ni ya uhakika." <span class="who">— Janet D.</span></div>  
+        <div class="testimonial-item">"Nimeona mabadiliko ndani ya siku 3 tu!" <span class="who">— Hellen G.</span></div>  
+      </div>  
+    </div>  
+  </section>    <div class="nav-buttons">  
+    <a href="index.html">⬅ Nyuma</a>  
+    <a href="#" id="endButton">Endelea ➡</a>  
+  </div>    <footer>&copy; 2025_2026 Kisura Wa Mbeya</footer>  
+</div>  <script>  
+/* ===== Product selection script (unchanged) ===== */  
+const productCards = document.querySelectorAll('.product-card');  
+let selectedProduct = null;  
+let selectedPrice = 0;  
+
+productCards.forEach(card => {  
+  card.addEventListener('click', () => {  
+    productCards.forEach(c => c.classList.remove('selected'));  
+    card.classList.add('selected');  
+    selectedProduct = card.getAttribute('data-name');  
+    selectedPrice = card.getAttribute('data-price');  
+
+    const endButton = document.getElementById('endButton');  
+    endButton.href = `malipo1.html?product=${encodeURIComponent(selectedProduct)}&price=${selectedPrice}`;  
+    endButton.classList.add('active');  
+  });  
+});  
+</script>  </body>  
+</html>

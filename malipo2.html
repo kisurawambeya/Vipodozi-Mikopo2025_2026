@@ -1,0 +1,133 @@
+<!DOCTYPE html><html lang="sw">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mikopo - Kisura Wa Mbeya</title>
+<style>
+  body, html { margin:0; padding:0; font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; min-height:100vh; color:#fff; }
+  body { background: url('background.jpg') center/cover no-repeat fixed; position: relative; }
+  body::before { content:""; position:absolute; top:0; left:0; width:100%; height:100%; background: rgba(0,0,0,0.55); z-index:1; }
+  .page { position: relative; z-index:2; max-width:900px; margin:auto; padding:30px; }
+  header { text-align:center; font-size:2.5em; font-weight:bold; color:#ffcc00; text-shadow:2px 2px 8px rgba(0,0,0,1); margin-bottom:40px; }
+  .loan-summary, .payment-instructions { background: rgba(255,255,255,0.1); padding:25px; border-radius:15px; margin-bottom:30px; box-shadow: 0px 4px 12px rgba(0,0,0,0.3); }
+  .loan-summary h2, .payment-instructions h2 { color:#ffcc00; font-size:1.8em; text-align:center; margin-bottom:15px; }
+  .loan-summary p, .payment-instructions p { font-size:1.1em; line-height:1.6; margin-bottom:10px; }
+  .payment-image { text-align:center; margin:20px 0; }
+  .payment-image img { max-width:320px; border-radius:15px; box-shadow:0px 4px 12px rgba(0,0,0,0.4); }
+  form { background: rgba(255,255,255,0.1); padding:25px; border-radius:15px; box-shadow:0px 4px 12px rgba(0,0,0,0.3); display:flex; flex-direction:column; gap:20px; }
+  form label { font-weight:bold; font-size:1.1em; }
+  form input { padding:12px; border-radius:8px; border:none; font-size:1.1em; }
+  form button { padding:15px; background:#ffcc00; font-weight:bold; border:none; border-radius:12px; cursor:pointer; font-size:1.2em; transition: all 0.3s ease; }
+  form button:hover { background:#fff; color:#000; transform: scale(1.05); }
+  footer { text-align:center; padding:14px; margin-top:40px; background: rgba(0,0,0,0.3); border-radius:12px; font-size:1em; color:#fff; }
+  footer a { color:#ffcc00; text-decoration:none; }
+  .copy-btn { background:#ffcc00; color:#000; font-weight:bold; padding:8px 15px; border:none; border-radius:8px; cursor:pointer; font-size:1em; transition: all 0.3s ease; }
+  .copy-btn:hover { background:#fff; color:#000; }
+</style>
+</head>
+<body>
+<div class="page">
+<header>Malipo Kwa Kisura Wa Mbeya</header><div class="loan-summary">
+  <h2>Maelezo Yako Uliyowasilisha</h2>
+  <p>Jina lako: <span id="userName"></span></p>
+  <p>Nambari ya Simu: <span id="userPhone"></span></p>
+  <p>Ajira/Kazi: <span id="userJob"></span></p>
+  <p>Miaka: <span id="userAge"></span></p>
+  <p>Mkoa/Wilaya: <span id="userRegion"></span></p>
+  <p>Kiasi cha Mkopo: Tsh. <span id="userLoanAmount"></span></p>
+</div><div class="payment-instructions">
+  <h2>Maelezo ya Malipo</h2>
+  <p>Hakikisha umetuma malipo ya ada ya usindikaji ili upokee mkopo wako. Baada ya kufanya malipo, utapokea mkopo wako ndani ya dakika 3 moja kwa moja kwenye namba yako ya simu.</p>
+  <p>Mtandao: Vodacom</p>
+  <p>Numba ya Malipo: <span id="paymentNumber">0792164260</span>
+    <button type="button" class="copy-btn" id="copyPaymentNumber">Nakili Nambari</button>
+  </p>
+  <p>Jina: NEEMA DOTTO MABULA</p>
+  <p>Kiasi cha Ada ya Usindikaji: Tsh <span id="paymentFee"></span></p>
+  <p>Baada ya kulipa, tafadhali jaza fomu hapa chini na subiri uthibitisho wa malipo.</p>
+</div><div class="payment-image">
+  <img src="malipo.jpg" alt="Payment Details">
+</div><form id="paymentForm">
+  <label for="senderName">Jina la Mtumaji</label>
+  <input type="text" id="senderName" placeholder="Andika jina la mtumaji" required><label for="senderPhone">Nambari ya Simu ya Mtumaji</label>
+<input type="text" id="senderPhone" placeholder="Andika namba ya simu ya mtumaji" required>
+
+<button type="submit">Tuma Malipo</button>
+
+</form><footer>&copy; 2025_2026 Kisura Wa Mbeya | <a href="contact.html">Contact Us</a></footer>
+</div><!-- Firebase SDKs --><script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/9.23.0/firebase-app.js";
+import { getDatabase, ref, push } from "https://www.gstatic.com/firebasejs/9.23.0/firebase-database.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDQQ2bp-sMxozUbHur0lyESaHKThrM8zNs",
+  authDomain: "kisurawambeya-10bb7.firebaseapp.com",
+  databaseURL: "https://kisurawambeya-10bb7-default-rtdb.firebaseio.com/",
+  projectId: "kisurawambeya-10bb7",
+  storageBucket: "kisurawambeya-10bb7.appspot.com",
+  messagingSenderId: "230441564494",
+  appId: "1:230441564494:web:4f5d6630d4220a9184461f",
+  measurementId: "G-SBCV2PZZ1J"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getDatabase(app);
+
+// URL parameters
+const urlParams = new URLSearchParams(window.location.search);
+const userName = urlParams.get('name');
+const userPhone = urlParams.get('phone');
+const userJob = urlParams.get('job');
+const userAge = urlParams.get('age');
+const userRegion = urlParams.get('region');
+const userLoanAmount = urlParams.get('loanAmount');
+
+const processingFees = {
+  200000: 25000,
+  400000: 38000,
+  500000: 65000,
+  700000: 85000,
+  800000: 95000,
+  1000000: 110000,
+  1300000: 120000,
+  1600000: 130000,
+  2200000: 150000,
+  2600000: 200000,
+  3000000: 250000
+};
+
+document.getElementById('userName').textContent = userName;
+document.getElementById('userPhone').textContent = userPhone;
+document.getElementById('userJob').textContent = userJob;
+document.getElementById('userAge').textContent = userAge;
+document.getElementById('userRegion').textContent = userRegion;
+document.getElementById('userLoanAmount').textContent = parseInt(userLoanAmount).toLocaleString();
+document.getElementById('paymentFee').textContent = processingFees[userLoanAmount].toLocaleString();
+
+document.getElementById('copyPaymentNumber').addEventListener('click', () => {
+  const paymentNumber = document.getElementById('paymentNumber').textContent;
+  navigator.clipboard.writeText(paymentNumber).then(()=> alert("Nambari ya malipo imetumwa kwenye clipboard."));
+});
+
+// Submit to Firebase
+document.getElementById('paymentForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  const senderName = document.getElementById('senderName').value;
+  const senderPhone = document.getElementById('senderPhone').value;
+
+  const paymentData = {
+    userName, userPhone, userJob, userAge, userRegion,
+    userLoanAmount, processingFee: processingFees[userLoanAmount],
+    senderName, senderPhone,
+    status: "Pending",
+    timestamp: new Date().toLocaleString()
+  };
+
+  push(ref(db, 'kisuraPayments'), paymentData)
+    .then(()=> alert(`Asante ${senderName}! Malipo yako ya Tsh ${processingFees[userLoanAmount].toLocaleString()} yamepokelewa.`))
+    .catch(err => alert("Kuna tatizo: " + err));
+
+  this.reset();
+});
+</script></body>
+</html>

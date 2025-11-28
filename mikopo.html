@@ -1,0 +1,129 @@
+<!DOCTYPE html>  <html lang="sw">    <head>    
+  <meta charset="UTF-8">    
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">    
+  <title>Mikopo - Kisura Wa Mbeya</title>    
+  <style>    
+    body, html { margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; min-height: 100vh; color: #fff; }    
+    body { background: url('background.jpg') center/cover no-repeat fixed; position: relative; }    
+    body::before { content: ""; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.55); z-index: 1; }  .page { position: relative; z-index: 2; max-width: 900px; margin: auto; padding: 30px; }    
+header { text-align: center; font-size: 2.5em; font-weight: bold; color: #ffcc00; text-shadow: 2px 2px 8px rgba(0, 0, 0, 1); margin-bottom: 40px; }    .loan-summary { background: rgba(255, 255, 255, 0.1); padding: 25px; border-radius: 15px; margin-bottom: 30px; box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.3); }
+.loan-summary h2 { color: #ffcc00; font-size: 1.8em; text-align: center; margin-bottom: 15px; }
+.loan-summary p, .loan-summary ul { line-height: 1.6; font-size: 1.1em; margin-bottom: 10px; }
+
+.testimonials { background: rgba(255,255,255,0.08); padding: 20px; border-radius: 15px; margin: 30px 0; box-shadow: 0px 4px 10px rgba(0,0,0,0.25); overflow: hidden; height: 400px; position: relative; }
+.testimonials h3 { text-align: center; color: #ffcc00; margin-bottom: 15px; font-size: 1.6em; }
+.testimonial-slide { display: flex; flex-direction: column; gap: 12px; animation: scrollUp 30s linear infinite; }
+.comment { background: rgba(255,255,255,0.15); padding: 12px; border-radius: 10px; font-size: 1.05em; line-height: 1.5; box-shadow: 0px 3px 8px rgba(0,0,0,0.25); }
+.comment strong { color: #ffcc00; }
+
+@keyframes scrollUp {
+0% { transform: translateY(0); }
+100% { transform: translateY(-100%); }
+}
+
+form { background: rgba(255, 255, 255, 0.1); padding: 25px; border-radius: 15px; box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.3); display: flex; flex-direction: column; gap: 20px; }
+form label { font-weight: bold; font-size: 1.1em; }
+form input, form select { padding: 12px; border-radius: 8px; border: none; font-size: 1.1em; }
+form button { padding: 15px; background: #ffcc00; font-weight: bold; border: none; border-radius: 12px; cursor: pointer; font-size: 1.2em; transition: all 0.3s ease; }
+form button:hover { background: #fff; color: #000; transform: scale(1.05); }
+
+footer { text-align: center; padding: 14px; margin-top: 40px; background: rgba(0, 0, 0, 0.3); border-radius: 12px; font-size: 1em; color: #fff; }
+
+  </style>    
+</head>    
+<body>    
+  <div class="page">    
+    <header>Mikopo - Kisura Wa Mbeya</header>  <div class="loan-summary">    
+  <h2>Muhtasari wa Mikopo</h2>    
+  <p>Chagua mkopo kulingana na mahitaji yako. Kila mkopo una ada ya usindikaji na marejesho yatakayofanyika kwa muda maalum. Hapa chini ni orodha ya mikopo inayopatikana:</p>    
+  <ul>    
+    <li><strong>Tsh 200,000</strong> - Ada ya usindikaji: Tsh 25,000</li>    
+    <li><strong>Tsh 400,000</strong> - Ada ya usindikaji: Tsh 38,000</li>    
+    <li><strong>Tsh 500,000</strong> - Ada ya usindikaji: Tsh 65,000</li>    
+    <li><strong>Tsh 700,000</strong> - Ada ya usindikaji: Tsh 85,000</li>    
+    <li><strong>Tsh 800,000</strong> - Ada ya usindikaji: Tsh 95,000</li>    
+    <li><strong>Tsh 1,000,000</strong> - Ada ya usindikaji: Tsh 110,000</li>    
+    <li><strong>Tsh 1,300,000</strong> - Ada ya usindikaji: Tsh 120,000</li>    
+    <li><strong>Tsh 1,600,000</strong> - Ada ya usindikaji: Tsh 130,000</li>    
+    <li><strong>Tsh 2,200,000</strong> - Ada ya usindikaji: Tsh 150,000</li>    
+    <li><strong>Tsh 2,600,000</strong> - Ada ya usindikaji: Tsh 200,000</li>    
+    <li><strong>Tsh 3,000,000</strong> - Ada ya usindikaji: Tsh 250,000</li>    
+  </ul>    
+</div>    <!-- Testimonials Section (25 comments with names) -->    <div class="testimonials">    
+  <h3>Maoni ya Wateja Wetu</h3>    
+  <div class="testimonial-slide">    
+    <div class="comment"><strong>Amina M.: </strong>Asanteni Kisura Wa Mbeya, mkopo wangu umenisaidia sana!</div>    
+    <div class="comment"><strong>John K.: </strong>Huduma ni nzuri na haraka, nashukuru kwa mkopo.</div>    
+    <div class="comment"><strong>Fatuma S.: </strong>Nimepata mkopo haraka, kweli huduma ya kuaminika.</div>    
+    <div class="comment"><strong>Daniel M.: </strong>Ni rahisi kupata mkopo na marejesho yamekuwa makini.</div>    
+    <div class="comment"><strong>Rehema P.: </strong>Huduma ya kirafiki na mkopo umenifanikisha sana.</div>    
+    <div class="comment"><strong>Joseph N.: </strong>Asanteni sana, mkopo wangu umerahisishwa kwa wakati mfupi.</div>    
+    <div class="comment"><strong>Zainabu A.: </strong>Nimepata mkopo haraka zaidi ya matarajio yangu.</div>    
+    <div class="comment"><strong>Michael T.: </strong>Asante kwa huduma bora ya mikopo.</div>    
+    <div class="comment"><strong>Halima B.: </strong>Huduma ni nzuri na mkopo unapatikana haraka.</div>    
+    <div class="comment"><strong>David L.: </strong>Huduma ya haraka na ya kuaminika, nimefurahia sana.</div>    
+    <div class="comment"><strong>Neema K.: </strong>Kwa kweli mkopo umenisaidia kupanua biashara yangu.</div>    
+    <div class="comment"><strong>Samson J.: </strong>Nimefurahia kupata mkopo kwa urahisi, asante Kisura Wa Mbeya!</div>    
+    <div class="comment"><strong>Sofia R.: </strong>Huduma bora na mkopo wa haraka, nashukuru.</div>    
+    <div class="comment"><strong>Peter W.: </strong>Ni huduma ya kuaminika, nimepata mkopo haraka.</div>    
+    <div class="comment"><strong>Maryam S.: </strong>Asante kwa mkopo, umenisaidia sana kwa gharama nafuu.</div>    
+    <div class="comment"><strong>Emmanuel N.: </strong>Huduma ni ya haraka, mkopo wangu ulikamilika haraka.</div>    
+    <div class="comment"><strong>Grace T.: </strong>Nashukuru Kisura Wa Mbeya, mkopo wangu umenisaidia kuanzisha biashara.</div>    
+    <div class="comment"><strong>Ali M.: </strong>Asante kwa mkopo, huduma ni nzuri na rahisi.</div>    
+    <div class="comment"><strong>Sara P.: </strong>Nimepata mkopo haraka, nashukuru kwa msaada wenu.</div>    
+    <div class="comment"><strong>Peter K.: </strong>Huduma nzuri sana, mkopo unapatikana kwa urahisi.</div>    
+    <div class="comment"><strong>Fatma M.: </strong>Asanteni Kisura Wa Mbeya, mkopo umenisaidia kufanikisha malengo yangu.</div>    
+    <div class="comment"><strong>Joseph T.: </strong>Huduma ya haraka na rahisi, nimefurahia kupata mkopo.</div>    
+    <div class="comment"><strong>Mary L.: </strong>Kwa kweli mkopo umenisaidia kuanzisha biashara yangu.</div>    
+    <div class="comment"><strong>Ashley N.: </strong>Huduma ni bora sana, nimefurahia sana.</div>    
+  </div>    
+</div>    <!-- Loan Form -->    <form id="loanForm">    
+  <label for="name">Majina Kamili</label>    
+  <input type="text" id="name" placeholder="Andika majina yako kamili" required>    <label for="phone">Nambari ya Simu</label>
+<input type="text" id="phone" placeholder="Andika namba yako" required>
+
+<label for="job">Ajira/Kazi</label>
+<input type="text" id="job" placeholder="Andika ajira/kazi yako" required>
+
+<label for="age">Miaka</label>
+<input type="number" id="age" placeholder="Andika umri wako" required>
+
+<label for="region">Mkoa/Wilaya</label>
+<input type="text" id="region" placeholder="Andika mkoa/wilaya yako" required>
+
+<label for="loanAmount">Chagua Kiasi cha Mikopo</label>
+<select id="loanAmount" required>
+<option value="">---Chagua Kiasi---</option>
+<option value="200000">Tsh. 200,000</option>
+<option value="400000">Tsh. 400,000</option>
+<option value="500000">Tsh. 500,000</option>
+<option value="700000">Tsh. 700,000</option>
+<option value="800000">Tsh. 800,000</option>
+<option value="900000">Tsh. 900,000</option>
+<option value="1000000">Tsh. 1,000,000</option>
+<option value="1300000">Tsh. 1,300,000</option>
+<option value="1600000">Tsh. 1,600,000</option>
+<option value="2200000">Tsh. 2,200,000</option>
+<option value="2600000">Tsh. 2,600,000</option>
+<option value="3000000">Tsh. 3,000,000</option>
+</select>
+
+<button type="submit">Endelea</button>
+
+</form>    <footer>&copy; 2025_2026 Kisura Wa Mbeya</footer>      </div>    <script>    
+    document.getElementById('loanForm').addEventListener('submit', function(e){    
+      e.preventDefault();    
+      const name = document.getElementById('name').value;    
+      const phone = document.getElementById('phone').value;    
+      const job = document.getElementById('job').value;    
+      const age = document.getElementById('age').value;    
+      const region = document.getElementById('region').value;    
+      const loanAmount = parseInt(document.getElementById('loanAmount').value);    if(!loanAmount) { alert('Tafadhali chagua kiasi cha mikopo'); return; }    
+
+  const params = new URLSearchParams({ name, phone, job, age, region, loanAmount });    
+  window.location.href = `malipo2.html?${params.toString()}`;    
+});
+
+</script>  </body>
+
+</html>

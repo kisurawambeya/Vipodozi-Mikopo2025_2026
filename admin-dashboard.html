@@ -1,0 +1,226 @@
+<!DOCTYPE html><html lang="sw">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin - Kisura Wa Mbeya</title>
+<style>
+body, html { margin:0; padding:0; font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background:#111; color:#fff; }
+.page { max-width:1200px; margin:auto; padding:20px; }
+header { text-align:center; font-size:2.5em; margin-bottom:20px; color:#ffcc00; position:relative; }
+#logoutBtn { position:absolute; right:20px; top:0; padding:8px 16px; border:none; border-radius:8px; background:red; color:#fff; cursor:pointer; font-size:0.8em; }
+.tab-buttons { display:flex; gap:10px; margin-bottom:20px; }
+.tab-buttons button { padding:10px 20px; border:none; border-radius:8px; cursor:pointer; background:#ffcc00; font-weight:bold; color:#000; transition:0.3s; }
+.tab-buttons button.active { background:#fff; color:#000; }
+.total-collected { font-size:1.2em; font-weight:bold; margin-bottom:10px; color:#00ff00; }
+table { width:100%; border-collapse:collapse; margin-bottom:20px; }
+table, th, td { border:1px solid #444; }
+th, td { padding:12px; text-align:left; }
+th { background:#222; color:#ffcc00; }
+tr:nth-child(even) { background:rgba(255,255,255,0.05); }
+button.action-btn { padding:6px 12px; margin-right:5px; border:none; border-radius:6px; cursor:pointer; font-weight:bold; }
+button.confirm { background:green; color:#fff; }
+button.reject { background:red; color:#fff; }
+button.delete { background:#555; color:#fff; }
+input.search { padding:8px; width:250px; margin-bottom:10px; border-radius:6px; border:none; font-size:1em; }
+/* Status highlighting */
+td.status-pending { background: yellow; color: #000; font-weight: bold; }
+td.status-confirmed { background: green; color: #fff; font-weight: bold; }
+td.status-rejected { background: red; color: #fff; font-weight: bold; }
+</style>
+</head>
+<body>
+<div class="page">
+<header>
+  Admin Panel - Kisura Wa Mbeya
+  <button id="logoutBtn">Logout</button>
+</header>
+<div class="tab-buttons">
+  <button id="loanTab" class="active">Loan Payments</button>
+  <button id="productTab">Product Payments</button>
+</div>
+<div id="loanSection">
+  <div class="total-collected">Jumla ya Malipo Yaliyothibitishwa: Tsh <span id="loanTotal">0</span></div>
+  <input type="text" class="search" id="loanSearch" placeholder="Tafuta kwa jina au namba ya simu...">
+  <table id="loanTable">
+    <thead>
+      <tr>
+        <th>Jina</th>
+        <th>Simu</th>
+        <th>Ajira</th>
+        <th>Miaka</th>
+        <th>Mkoa/Wilaya</th>
+        <th>Kiasi Mkopo</th>
+        <th>Ada Usindikaji</th>
+        <th>Mtumaji</th>
+        <th>Simu Mtumaji</th>
+        <th>Tarehe</th>
+        <th>Status</th>
+        <th>Vitendo</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+</div>
+<div id="productSection" style="display:none;">
+  <div class="total-collected">Jumla ya Malipo Yaliyothibitishwa: Tsh <span id="productTotal">0</span></div>
+  <input type="text" class="search" id="productSearch" placeholder="Tafuta kwa jina au namba ya simu...">
+  <table id="productTable">
+    <thead>
+      <tr>
+        <th>Jina</th>
+        <th>Simu</th>
+        <th>Bidhaa</th>
+        <th>Kiasi</th>
+        <th>Mtumaji</th>
+        <th>Simu Mtumaji</th>
+        <th>Tarehe</th>
+        <th>Status</th>
+        <th>Vitendo</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+</div>
+</div><script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/9.23.0/firebase-app.js";
+import { getDatabase, ref, onValue, update, remove } from "https://www.gstatic.com/firebasejs/9.23.0/firebase-database.js";
+
+// Firebase config
+const firebaseConfig = {
+  apiKey: "AIzaSyDQQ2bp-sMxozUbHur0lyESaHKThrM8zNs",
+  authDomain: "kisurawambeya-10bb7.firebaseapp.com",
+  databaseURL: "https://kisurawambeya-10bb7-default-rtdb.firebaseio.com/",
+  projectId: "kisurawambeya-10bb7",
+  storageBucket: "kisurawambeya-10bb7.appspot.com",
+  messagingSenderId: "230441564494",
+  appId: "1:230441564494:web:4f5d6630d4220a9184461f",
+  measurementId: "G-SBCV2PZZ1J"
+};
+
+// Initialize Firebase
+const app = initializeApp(firebaseConfig);
+const db = getDatabase(app);
+
+// Admin login check
+if(localStorage.getItem('adminLoggedIn') !== 'true'){
+  window.location.href = "admin-login.html";
+}
+document.getElementById('logoutBtn').addEventListener('click', ()=>{
+  localStorage.removeItem('adminLoggedIn');
+  window.location.href = "admin-login.html";
+});
+
+// Tabs
+const loanTab = document.getElementById('loanTab');
+const productTab = document.getElementById('productTab');
+const loanSection = document.getElementById('loanSection');
+const productSection = document.getElementById('productSection');
+
+loanTab.addEventListener('click', ()=>{
+  loanTab.classList.add('active');
+  productTab.classList.remove('active');
+  loanSection.style.display = '';
+  productSection.style.display = 'none';
+});
+productTab.addEventListener('click', ()=>{
+  productTab.classList.add('active');
+  loanTab.classList.remove('active');
+  productSection.style.display = '';
+  loanSection.style.display = 'none';
+});
+
+// Real-time load function
+function loadTable(storageKey, tableId, isLoan=true){
+  const tbody = document.getElementById(tableId).querySelector('tbody');
+  const totalSpan = isLoan ? document.getElementById('loanTotal') : document.getElementById('productTotal');
+
+  const dbRef = ref(db, storageKey);
+  onValue(dbRef, (snapshot)=>{
+    const data = snapshot.val();
+    tbody.innerHTML = '';
+    let totalConfirmed = 0;
+
+    if(data){
+      Object.entries(data).forEach(([key, item])=>{
+        const status = item.status || 'Pending';
+        if(status==='Confirmed') totalConfirmed += isLoan ? parseInt(item.processingFee || 0) : parseInt(item.price || 0);
+        let statusClass = 'status-pending';
+        if(status==='Confirmed') statusClass='status-confirmed';
+        if(status==='Rejected') statusClass='status-rejected';
+
+        const tr = document.createElement('tr');
+        if(isLoan){
+          tr.innerHTML = `
+            <td>${item.userName}</td>
+            <td>${item.userPhone}</td>
+            <td>${item.userJob || ''}</td>
+            <td>${item.userAge || ''}</td>
+            <td>${item.userRegion || ''}</td>
+            <td>${parseInt(item.userLoanAmount || 0).toLocaleString()}</td>
+            <td>${parseInt(item.processingFee || 0).toLocaleString()}</td>
+            <td>${item.senderName}</td>
+            <td>${item.senderPhone}</td>
+            <td>${item.timestamp}</td>
+            <td class="${statusClass}">${status}</td>
+            <td>
+              <button class="action-btn confirm" onclick="updateStatus('${storageKey}','${key}','Confirmed')">Confirm</button>
+              <button class="action-btn reject" onclick="updateStatus('${storageKey}','${key}','Rejected')">Reject</button>
+              <button class="action-btn delete" onclick="deleteRecord('${storageKey}','${key}')">Delete</button>
+            </td>`;
+        } else {
+          tr.innerHTML = `
+            <td>${item.userName || ''}</td>
+            <td>${item.userPhone}</td>
+            <td>${item.product}</td>
+            <td>${parseInt(item.price || 0).toLocaleString()}</td>
+            <td>${item.senderName}</td>
+            <td>${item.senderPhone}</td>
+            <td>${item.timestamp}</td>
+            <td class="${statusClass}">${status}</td>
+            <td>
+              <button class="action-btn confirm" onclick="updateStatus('${storageKey}','${key}','Confirmed')">Confirm</button>
+              <button class="action-btn reject" onclick="updateStatus('${storageKey}','${key}','Rejected')">Reject</button>
+              <button class="action-btn delete" onclick="deleteRecord('${storageKey}','${key}')">Delete</button>
+            </td>`;
+        }
+        tbody.appendChild(tr);
+      });
+    }
+
+    totalSpan.textContent = totalConfirmed.toLocaleString();
+  });
+}
+
+// Update status
+window.updateStatus = function(storageKey, key, status){
+  const dbRefItem = ref(db, `${storageKey}/${key}`);
+  update(dbRefItem, {status: status});
+}
+
+// Delete record
+window.deleteRecord = function(storageKey, key){
+  if(confirm("Una uhakika unataka kufuta record hii?")){
+    const dbRefItem = ref(db, `${storageKey}/${key}`);
+    remove(dbRefItem);
+  }
+}
+
+// Initial load
+loadTable('kisuraPayments','loanTable', true);
+loadTable('kisuraProductPayments','productTable', false);
+
+// Search functionality
+document.getElementById('loanSearch').addEventListener('input', function(){
+  const filter = this.value.toLowerCase();
+  document.querySelectorAll('#loanTable tbody tr').forEach(r=>{
+    r.style.display = r.innerText.toLowerCase().includes(filter)?'':'none';
+  });
+});
+document.getElementById('productSearch').addEventListener('input', function(){
+  const filter = this.value.toLowerCase();
+  document.querySelectorAll('#productTable tbody tr').forEach(r=>{
+    r.style.display = r.innerText.toLowerCase().includes(filter)?'':'none';
+  });
+});
+</script></body>
+</html>

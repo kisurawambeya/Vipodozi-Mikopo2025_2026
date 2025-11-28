@@ -1,0 +1,57 @@
+<!DOCTYPE html><html lang="sw">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Login - Kisura Wa Mbeya</title>
+<style>
+body, html { margin:0; padding:0; font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background:#111; color:#fff; height:100vh; display:flex; justify-content:center; align-items:center; }
+.login-container { background: rgba(0,0,0,0.75); padding:40px; border-radius:12px; width: 320px; text-align:center; }
+.login-container h1 { margin-bottom:25px; color:#ffcc00; }
+.login-container input { width:100%; padding:12px; margin-bottom:20px; border-radius:8px; border:none; font-size:1em; }
+.login-container button { padding:12px 20px; width:100%; background:#ffcc00; border:none; border-radius:10px; font-weight:bold; font-size:1em; cursor:pointer; transition: all 0.3s ease; }
+.login-container button:hover { background:#fff; color:#000; transform: scale(1.05); }
+.error { color:red; font-weight:bold; margin-bottom:15px; display:none; }
+</style>
+</head>
+<body>
+<div class="login-container">
+  <h1>Admin Login</h1>
+  <div class="error" id="errorMsg">Login si sahihi!</div>
+  <input type="email" id="adminEmail" placeholder="Andika email" required>
+  <input type="password" id="adminPassword" placeholder="Andika password" required>
+  <button id="loginBtn">Ingia</button>
+</div><script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/9.23.0/firebase-app.js";
+import { getAuth, signInWithEmailAndPassword, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/9.23.0/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDQQ2bp-sMxozUbHur0lyESaHKThrM8zNs",
+  authDomain: "kisurawambeya-10bb7.firebaseapp.com",
+  databaseURL: "https://kisurawambeya-10bb7-default-rtdb.firebaseio.com/",
+  projectId: "kisurawambeya-10bb7",
+  storageBucket: "kisurawambeya-10bb7.appspot.com",
+  messagingSenderId: "230441564494",
+  appId: "1:230441564494:web:4f5d6630d4220a9184461f",
+  measurementId: "G-SBCV2PZZ1J"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+
+const errorMsg = document.getElementById('errorMsg');
+
+document.getElementById('loginBtn').addEventListener('click', () => {
+  const email = document.getElementById('adminEmail').value;
+  const password = document.getElementById('adminPassword').value;
+
+  signInWithEmailAndPassword(auth, email, password)
+    .then(() => { window.location.href = "admin-dashboard.html"; })
+    .catch(() => { errorMsg.style.display = 'block'; });
+});
+
+// If already logged in, redirect to dashboard
+onAuthStateChanged(auth, user => {
+  if(user) window.location.href = "admin-dashboard.html";
+});
+</script></body>
+</html>
